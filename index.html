@@ -8,9 +8,10 @@
         @import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alice&family=Caladea:wght@700&family=Fraunces:opsz,wght@9..144,900&family=Halant:wght@700&family=Lora:wght@700&family=Montserrat:wght@900&family=Space+Mono:wght@700&family=Syne:wght@800&display=swap');
 
         :root {
-            --bg-workspace: #111111;
-            --bg-poster: #000000;
-            --c-type: #FFFFFF;
+            /* Standardfarben auf Weißer Hintergrund / Schwarze Schrift geändert */
+            --bg-workspace: #FFFFFF;
+            --bg-poster: #FFFFFF;
+            --c-type: #000000;
             --c-red: #FF3131;
             --c-green: #39FF14;
             --c-blue: #002FA7;
@@ -26,16 +27,17 @@
         }
         
         .container {
-            padding: 80px 20px 20px;
+            /* Sicherheitsabstand: 150px von oben (für den Header), 50px an den Seiten */
+            padding: 150px 50px 50px;
             box-sizing: border-box;
             min-height: 100vh;
         }
 
-        /* Fixed Header */
+        /* Fixed Header - exakt 50px Abstand von oben und links */
         .header {
             position: fixed;
-            top: 20px;
-            left: 20px;
+            top: 50px;
+            left: 50px;
             z-index: 9999;
             mix-blend-mode: difference;
             color: white;
@@ -55,7 +57,7 @@
         .canvas-area { flex: 3; min-width: 300px; display: flex; justify-content: center; align-items: center; border: var(--border-style); position: relative; overflow: hidden; padding: 40px; background-color: var(--bg-poster); transition: background-color 0.3s; }
         
         .canvas-wrapper { width: 100%; height: 70vh; display: flex; justify-content: center; align-items: center; }
-        canvas { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; box-shadow: 0 10px 40px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); }
+        canvas { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; box-shadow: 0 10px 40px rgba(0,0,0,0.2); border: 1px solid rgba(0,0,0,0.1); }
 
         /* UI Elements */
         label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; text-transform: uppercase; }
@@ -69,7 +71,7 @@
         .flex-row { display: flex; gap: 10px; }
         .flex-1 { flex: 1; }
         
-        .highlight-box { background-color: rgba(255,255,255,0.05); padding: 10px; border: var(--border-style); }
+        .highlight-box { background-color: rgba(0,0,0,0.03); padding: 10px; border: var(--border-style); }
         
         /* Sliders */
         .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 20px; border-top: var(--border-style); border-bottom: var(--border-style); padding: 20px 0; position: relative; z-index: 10; }
@@ -227,11 +229,11 @@
             </div>
             <div>
                 <label>POSTER BG</label>
-                <input type="color" id="valPosterBgColor" value="#000000">
+                <input type="color" id="valPosterBgColor" value="#FFFFFF">
             </div>
             <div>
                 <label>TYPE COLOR</label>
-                <input type="color" id="valTypeColor" value="#FFFFFF">
+                <input type="color" id="valTypeColor" value="#000000">
             </div>
         </div>
 
@@ -243,7 +245,7 @@
             <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <label style="margin:0; font-size:12px; white-space:nowrap;">APP BG COLOR:</label>
-                    <input type="color" id="valWorkspaceBgColor" value="#111111" style="width: 40px; height: 35px;">
+                    <input type="color" id="valWorkspaceBgColor" value="#FFFFFF" style="width: 40px; height: 35px;">
                 </div>
                 <button id="btnSwapColors" class="brutalist-button">SWAP COLORS</button>
                 <span>© 2026</span>
@@ -283,6 +285,7 @@
             alpha: " aeiouyAEIOUY"
         };
 
+        // State Objekt (Standardfarben jetzt hell)
         const state = {
             text: "LIPO\nDEMA",
             font: "Montserrat",
@@ -291,9 +294,9 @@
             is3D: false,
             isAscii: false,
             asciiMode: "classic",
-            workspaceBg: "#111111",
-            posterBg: "#000000",
-            typeColor: "#FFFFFF",
+            workspaceBg: "#FFFFFF",
+            posterBg: "#FFFFFF",
+            typeColor: "#000000",
             textSize: 250,
             lineHeight: 1.0,
             spacing: 8,
@@ -684,7 +687,6 @@
         });
 
         // Initial Render
-        // Ensure fonts are loaded before first render
         document.fonts.ready.then(() => {
             renderCanvas();
         });
